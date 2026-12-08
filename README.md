@@ -488,3 +488,20 @@ Uma vertical por vez, na ordem abaixo. Cada vertical segue os mesmos 10 passos. 
 - **Dica de teste:** copie o padrão de `tests/AdotaAI.Tests`. Unit: serviço com fake em memória. Integration: repositório no SQLite real e endpoints com `WebApplicationFactory`. Cada teste começa com a tabela limpa.
 - **Dica de Swagger:** use o Swagger como última checagem de cada vertical. Ele mostra os endpoints novos automaticamente, sem você registrar nada. Se um endpoint responde erro de tabela, falta `dotnet ef database update`.
 - **Dica de teste de id:** o SQLite não zera o contador de ids. Teste que o id foi gerado (`> 0`) e que a lista vem em ordem crescente, nunca que o primeiro id é `1`.
+
+
+---
+
+## 📋 Validação no Swagger (Passo 0: Fechamento da Fase 2)
+
+> tabela preenchida apos seguir passo 0 fase 2 fechamento
+
+| Ação no Swagger | Status esperado (novo) | Status que deu |
+|---|---|---|
+| Criar instituição | 201 | 201 |
+| Criar pet | 201 | 201 |
+| Criar veterinário | 201 | 201 |
+| Criar veterinário com email `email-invalido`, senha `1` e CPF `123` | 400 | 400 |
+| Criar pet (e veterinário) com `institutionId: 999` | 400 com "Instituição informada não encontrada." | 400 com "Instituição informada não encontrada." |
+| Listar funcionários logo depois de cadastrar um veterinário | hierarquia conforme a decisão do passo 3 | 200 (veterinário listado em `GET /api/Employee`) |
+| Apagar esse veterinário pela rota `DELETE /api/Employee/{id}` | conforme a decisão do passo 3 | 204 (removido das tabelas `Veterinarians` e `Employees`) |
